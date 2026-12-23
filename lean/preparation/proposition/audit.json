@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "第三项直接返回三，第四项用前三项的权重计数并得到一。",
+      "clause": "seed",
+      "conclusion": "新下标一、二、三分别返回一、二、三，下一步才进入子集计数。",
+      "definitions": "shentu 取长度为 n 的前缀在位置 n 的值，参数三固定初值个数。",
+      "dependencies": "自然数递归通过 old 保留前一步所有已经写入的下标。",
+      "hypotheses": "初值分支须满足新下标不超过三。零下标只留在内部递归当中。",
+      "nonvacuity": "第一个前缀从空状态写入一，因此初值定义确实产生公开数列。",
+      "quantifiers": "初值只量化正整数下标一至三。三是新下标受初值分支覆盖的最后一个数。",
+      "scope_and_credit": "这一初值选自固定版本第五行。第七行的另外两种初值分别审阅。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空前缀的内部值零不会被选入。第一步写入一，第四步离开初值分支。",
+      "clause": "initial",
+      "conclusion": "该分支把下标本身写成权重，所以前三项是公示的三个整数。",
+      "definitions": "seed 为预先规定初值的最后一个正下标，在这六个目标中固定为三。",
+      "dependencies": "定义依赖 Nat.rec 的前一步函数，不依赖数值表中的任何猜测。",
+      "hypotheses": "只有查询位置等于新下标时才读初值分支，其他位置读取旧前缀。",
+      "nonvacuity": "以 seed 等于三取第三步，位置二仍等于二，位置三新增为三。",
+      "quantifiers": "前缀由长度参数递归，条件 下一下标 不超过 seed 仅限制新写入位置。",
+      "scope_and_credit": "这一分支对应固定版本第五行的初始条件，源作者的权重规则保持原样。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第四项的可选下标为一至三。当前下标四及以后的下标都不可选。",
+      "clause": "subset",
+      "conclusion": "幂集和原文的下标选择逐一对应，空集也在对应之内。",
+      "definitions": "range n 的元素零到 前一下标，经 j 加一对应原文的一到 n。",
+      "dependencies": "Finset.range、powerset 和平移 j 加一给出所需的有限集对应。",
+      "hypotheses": "每个下标在 Finset 中至多出现一次。使用计数分支时 下一下标 至少为四。",
+      "nonvacuity": "第四项确有一个集合，即一和三组成的集合，其权重总和为四。",
+      "quantifiers": "写入新的正下标 下一下标 时，幂集覆盖 range n 的全部有限下标子集。",
+      "scope_and_credit": "原文第五至六行明确选择下标。该形式化保留这一限定和原文的差异说明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集的和为零，在递归阶段不满足大于等于四的目标。",
+      "clause": "sum",
+      "conclusion": "只有总和精确等于新下标的集合进入计数，因而满足原始递归条件。",
+      "definitions": "old (j+1) 是按原文从一开始编号的、此前已经写入的权重。",
+      "dependencies": "求和用旧前缀，故不会依赖正在定义的同一项，也不会访问未来项。",
+      "hypotheses": "滤器要求自然数总和等于正在生成的正下标 下一下标。",
+      "nonvacuity": "第五项中下标二和三的权重二加三等于五，确实通过筛选。",
+      "quantifiers": "求和变量 j 遍历任意一个已选的有限下标集合，外层遍历所有此类集合。",
+      "scope_and_credit": "等式直接对应固定版本第五行。求和值相同的不同集合仍分别计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第四项通过筛选的仅为下标一和三的集合，因此基数为一。",
+      "clause": "count",
+      "conclusion": "所得自然数正是该下标处的子集数，并由递归写入这一位置。",
+      "definitions": "card 是筛选后的有限下标集合的基数，数的是满足条件的集合。",
+      "dependencies": "Finset.filter 保留满足等式的元素，随后 Finset.card 计数。",
+      "hypotheses": "每个计入的集合已经通过当步总和等于当前下标的筛选。",
+      "nonvacuity": "第五项有两组不同下标集合通过筛选，给出可直接检查的基数二。",
+      "quantifiers": "正下标四及以上每一步对整个有限幂集筛选并计数，范围无额外上限。",
+      "scope_and_credit": "固定版本第五至六行的计数针对位置。两个同重的集合不合并。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第四步还不能选下标四。第五步可以把下标一和四同时选入。",
+      "clause": "distinct",
+      "conclusion": "下标一和四在第五步之前都具权重一，仍是互不相同的可选位置。",
+      "definitions": "幂集的元素是下标集合。old 到权重的求值在选择完成后才发生。",
+      "dependencies": "依据幂集中的下标身份和递归保持旧权重两点，无需对相同数值特殊处理。",
+      "hypotheses": "单次选择限于此前下标且每个位置至多一次，不要求权重互异。",
+      "nonvacuity": "第五步的集合一、三、四把两个权重一同时计入，确实得到五。",
+      "quantifiers": "任意两个不同正下标都代表两个独立的选择，即使相应权重相等。",
+      "scope_and_credit": "这是固定版本第六行对可无限重复使用旧项的另一数列所作的区别。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为十四时两项同为二十三，n 为十五时分别是二十三和二十七。",
+      "clause": "strict",
+      "conclusion": "唯一外层命题正是固定版本第十行的尾部逐项严格增长猜想。",
+      "definitions": "严格递增在 Lean 中写成当前实际计数严格小于下一项的计数。",
+      "dependencies": "只依赖已定义的固定递归。后续超过下标的结论是另一个可由此推出的陈述。",
+      "hypotheses": "使用同一个以一、二、三开始的固定数列；没有假定此前全局递增。",
+      "nonvacuity": "范围从十五开始包含可直接验证的第一个严格增长比较，并延伸至所有更大下标。",
+      "quantifiers": "所有自然数 n 从十五起量化，比较第 n 与第 下一下标 项。",
+      "scope_and_credit": "固定版本将此列为猜想。有限复算支持已检窗口，不提供全称证明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00173228556815310dc00359bf279928d2ea80c2e4acb3818c28c257b79783ab",
+  "repository": "lean4human/L4H-20261223-005806-565A-ShentuStrictGrowthFromFifteen",
+  "reviewer_operation": "site-review-Yp0phjrr_1w7u89IYBzdjcIjmA9pciNWkvwaxF1T1rw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "先逐条核对三项初值、下标幂集、权重和和基数，再对照冻结文本及双语发布中的完整断言。原文、量词、Lean 自然数或实数边界以及依赖均按下面的各子句核对。两个语种与 Lean 均量化每个 n 至少为十五的相邻严格比较。前一对相等的例子为 第null项 与 第null项，复算并未验证无限尾部。",
+  "source_digest": "644d1445a2d7f97a7087e008102f6c0862d60717350110ef662d078b98ed8d08",
+  "target_id": "proposition"
+}
