@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-005806-565A-ShentuStrictGrowthFromFifteen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8d6bc04b154b0e30f3b7839138dfa286356f7da61dfae802c09e96dca7b35041",
+      "source": {
+        "revision": "b792a5a836e7d0904a1e8f596382cb6cfd5a6176",
+        "path": "README.md",
+        "sha256": "644d1445a2d7f97a7087e008102f6c0862d60717350110ef662d078b98ed8d08",
+        "authors": [
+          "Buyun Shentu"
+        ],
+        "locator": "OEIS A400093, revision eleven, line 10, first sentence on strict growth, with the rule in lines 5 and 6",
+        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield."
+      },
+      "reading": {
+        "en": {
+          "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Is $a(n+1)>a(n)$ for every integer $n\\ge15$?",
+          "title": "Strict growth of Shentu's subset counts from the fifteenth term",
+          "value": "The last observed tie is just before the proposed starting point. Strict growth would force the counts to stay ahead of their indices."
+        },
+        "zh": {
+          "statement": "取 $a(1)=1$、$a(2)=2$、$a(3)=3$。对每个整数 $n\\ge4$，记 $a(n)$ 为满足 $\\sum_{k\\in S}a(k)=n$ 的下标子集 $S\\subseteq\\{1,\\ldots,n-1\\}$ 的个数。是否对每个整数 $n\\ge15$ 都有 $a(n+1)>a(n)$？",
+          "title": "Shentu 的子集计数是否从第十五项起严格递增",
+          "value": "猜想起点的前一步恰好出现了观测到的最后一次相等。此后若严格递增，计数就会一直超过下标。"
+        }
+      }
+    }
+  }
 }
