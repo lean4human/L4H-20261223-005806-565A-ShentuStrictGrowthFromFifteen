@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8d6bc04b154b0e30f3b7839138dfa286356f7da61dfae802c09e96dca7b35041",
-      "source": {
-        "revision": "b792a5a836e7d0904a1e8f596382cb6cfd5a6176",
-        "path": "README.md",
-        "sha256": "644d1445a2d7f97a7087e008102f6c0862d60717350110ef662d078b98ed8d08",
-        "authors": [
-          "Buyun Shentu"
-        ],
-        "locator": "OEIS A400093, revision eleven, line 10, first sentence on strict growth, with the rule in lines 5 and 6",
-        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield."
-      },
       "reading": {
         "en": {
           "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Is $a(n+1)>a(n)$ for every integer $n\\ge15$?",
@@ -35,7 +23,43 @@
           "title": "Shentu 的子集计数是否从第十五项起严格递增",
           "value": "猜想起点的前一步恰好出现了观测到的最后一次相等。此后若严格递增，计数就会一直超过下标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first comparison is between terms fifteen and sixteen. Equality between terms fourteen and fifteen is allowed.",
+        "correspondence": {
+          "conclusion": "Each term from the fifteenth is strictly smaller than its successor.",
+          "correspondence": "At step n plus one the stored prefix is unchanged on the first n indices. Each member j of the zero-based range selects the previous value at j plus one. Taking the cardinality after filtering its powerset counts each admissible set of indices once. Seeding three indices fixes the requested sequence without assuming the existence of a solution to the recursion. The first comparison is between terms fifteen and sixteen. Equality between terms fourteen and fifteen is allowed.",
+          "definitions": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$.",
+          "hypotheses": "No extra growth assumptions.",
+          "reviewer": "site-review-Yp0phjrr_1w7u89IYBzdjcIjmA9pciNWkvwaxF1T1rw",
+          "scope": "The first comparison is between terms fifteen and sixteen. Equality between terms fourteen and fifteen is allowed.",
+          "source_statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Is $a(n+1)>a(n)$ for every integer $n\\ge15$?"
+        },
+        "dependencies": "Finite sets, powersets, sums and natural recursion define the counts. Real functions express the limits or rounded data where applicable. There is no assumed sequence or unproved lemma.",
+        "domains": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$.",
+        "evidence": {
+          "audit_sha256": "d41e64655a0f7f4acc0d9f6f2605a214cc7ec8a59152387937aa6083c67e38c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00173228556815310dc00359bf279928d2ea80c2e4acb3818c28c257b79783ab"
+        },
+        "nonvacuity": "The prefix is defined by natural number recursion for every input. The fourth term is one, and the fifth counts two different subsets.",
+        "preparer": "site-publication-b792a5a836e7d0904a1e8f596382cb6cfd5a6176",
+        "reviewer": "site-review-Yp0phjrr_1w7u89IYBzdjcIjmA9pciNWkvwaxF1T1rw",
+        "source_sha256": "644d1445a2d7f97a7087e008102f6c0862d60717350110ef662d078b98ed8d08",
+        "target_digest": "8d6bc04b154b0e30f3b7839138dfa286356f7da61dfae802c09e96dca7b35041"
+      },
+      "source": {
+        "authors": [
+          "Buyun Shentu"
+        ],
+        "locator": "OEIS A400093, revision eleven, line 10, first sentence on strict growth, with the rule in lines 5 and 6",
+        "path": "README.md",
+        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield.",
+        "revision": "b792a5a836e7d0904a1e8f596382cb6cfd5a6176",
+        "sha256": "644d1445a2d7f97a7087e008102f6c0862d60717350110ef662d078b98ed8d08"
+      },
+      "state": "ready",
+      "target_digest": "8d6bc04b154b0e30f3b7839138dfa286356f7da61dfae802c09e96dca7b35041"
     }
   }
 }
